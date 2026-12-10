@@ -2,6 +2,7 @@
 // Cuando llega aca, los datos y el id ya fueron validados por los middlewares de la ruta.
 import { Request, Response } from "express";
 import { Obra } from "../models/Obra.js";
+import { Herramienta } from "../models/Herramienta.js";
 
 // GET /api/obras -> lista las obras activas.
 // Con ?todas=true tambien trae las dadas de baja (lo usa el panel de administracion).
@@ -72,6 +73,11 @@ export async function eliminarObra(req: Request, res: Response): Promise<void> {
     if (!obra) {
       res.status(404).json({ error: "Obra no encontrada" });
       return;
+    }
+
+    // Si la obra se borro para siempre, sus herramientas vuelven al deposito (obra = null).
+    if (esFisica) {
+      await Herramienta.updateMany({ obra: obra._id }, { obra: null });
     }
 
     res.status(200).json({
