@@ -5,6 +5,7 @@ import { toNodeHandler } from "better-auth/node";
 import { connectDB } from "./config/db.js";
 import { auth } from "./lib/auth.js";
 import obrasRouter from "./routes/obras.routes.js";
+import herramientasRouter from "./routes/herramientas.routes.js";
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -19,6 +20,7 @@ app.use(express.json());
 
 // Rutas de la API (cada recurso tiene su archivo en la carpeta routes/).
 app.use("/api/obras", obrasRouter);
+app.use("/api/herramientas", herramientasRouter);
 
 // Ruta simple para verificar que el servidor esta vivo.
 app.get("/health", (_req: Request, res: Response) => {
