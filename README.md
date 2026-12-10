@@ -8,6 +8,8 @@ Aplicación web full stack para que una empresa constructora gestione sus **herr
 
 > Trabajo Práctico Final — Metodologías y Desarrollos Web, Turno Mañana — Universidad Abierta Interamericana, 2026.
 
+**Demo en línea:** [https://obratools.onrender.com](https://obratools.onrender.com) · API: [https://obratools-api-mkj8.onrender.com](https://obratools-api-mkj8.onrender.com/health)
+
 ## Índice
 
 - [Integrantes](#integrantes)
@@ -217,8 +219,8 @@ Ambos proyectos se despliegan en [Render](https://render.com) y la base de datos
 
 | Componente | Servicio |
 |---|---|
-| Frontend | *(URL pública del Static Site)* |
-| Backend | *(URL pública del Web Service)* |
+| Frontend | [https://obratools.onrender.com](https://obratools.onrender.com) |
+| Backend | [https://obratools-api-mkj8.onrender.com](https://obratools-api-mkj8.onrender.com/health) |
 | Base de datos | MongoDB Atlas (cluster M0) |
 
 **MongoDB Atlas:** en *Network Access*, permitir el acceso desde `0.0.0.0/0`, porque las IP de Render cambian.
@@ -247,7 +249,7 @@ Reglas de *Redirects/Rewrites*, en este orden:
 
 | Source | Destination | Action |
 |---|---|---|
-| `/api/*` | `https://<backend>.onrender.com/api/*` | Rewrite |
+| `/api/*` | `https://obratools-api-mkj8.onrender.com/api/*` | Rewrite |
 | `/*` | `/index.html` | Rewrite |
 
 - La primera regla reenvía las llamadas a la API al backend, igual que el proxy de Vite en desarrollo.
