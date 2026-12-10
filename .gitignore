@@ -1,0 +1,22 @@
+# Dependencias
+node_modules/
+
+# Codigo compilado
+dist/
+*.tsbuildinfo
+
+# Variables de entorno: NUNCA se suben (tienen claves y contraseñas).
+# Solo se versiona el .env.example, que no tiene valores reales.
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
