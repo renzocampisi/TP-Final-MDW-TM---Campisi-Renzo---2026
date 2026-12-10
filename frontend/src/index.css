@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+/* Color principal de la app: genera clases como bg-marca-600 o text-marca-700 */
+@theme {
+  --color-marca-50: oklch(97% 0.03 70);
+  --color-marca-600: oklch(62% 0.17 55);
+  --color-marca-700: oklch(52% 0.16 50);
+}
