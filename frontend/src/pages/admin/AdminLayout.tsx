@@ -15,6 +15,9 @@ export function AdminLayout() {
         <NavLink to="herramientas" className={estiloPestaña}>
           Herramientas
         </NavLink>
+        <NavLink to="usuarios" className={estiloPestaña}>
+          Usuarios y sesiones
+        </NavLink>
       </nav>
       <div className="pt-6">
         <Outlet />
