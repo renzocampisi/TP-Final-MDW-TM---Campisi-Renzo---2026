@@ -1,4 +1,3 @@
-// Estructura del panel de administracion: pestañas arriba y la seccion elegida abajo.
 import { NavLink, Outlet } from "react-router";
 
 export function AdminLayout() {

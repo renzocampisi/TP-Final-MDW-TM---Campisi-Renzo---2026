@@ -1,4 +1,3 @@
-// Reglas de validacion (Zod) para crear y modificar herramientas.
 import { z } from "zod";
 
 export const crearHerramientaSchema = z.object({

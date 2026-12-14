@@ -1,4 +1,3 @@
-// Estructura comun a todas las paginas: barra de navegacion arriba y el contenido abajo (<Outlet />).
 import { Link, NavLink, Outlet } from "react-router";
 import { signOut, useSession } from "../lib/auth-client";
 

@@ -1,13 +1,11 @@
-// Cliente de Better Auth para React. Habla con las rutas /api/auth/* del backend.
 import { createAuthClient } from "better-auth/react";
 import { adminClient } from "better-auth/client/plugins";
 
 // Sin baseURL: usa el mismo dominio del front (el proxy de Vite / Render reenvia /api al backend).
 export const authClient = createAuthClient({
-  plugins: [adminClient()], // agrega authClient.admin.* (listar usuarios, cambiar roles, sesiones)
+  plugins: [adminClient()],
 });
 
-// useSession(): hook que devuelve la sesion actual { data, isPending } y se actualiza solo.
 export const { useSession, signIn, signUp, signOut } = authClient;
 
 // Better Auth responde los errores en ingles: traducimos los mas comunes.

@@ -1,4 +1,3 @@
-// CRUD de obras en el panel admin: listado, alta, modificacion, baja logica y baja fisica.
 import { useState } from "react";
 import {
   obtenerMensajeError,
@@ -13,7 +12,6 @@ import { ObraForm } from "../../components/ObraForm";
 import { ConfirmModal } from "../../components/ConfirmModal";
 import { formatearFecha, formatearPrecio } from "../../lib/formato";
 
-// Que eliminacion se esta por confirmar: "logica" (dar de baja) o "fisica" (borrar para siempre).
 type Eliminacion = { obra: Obra; tipo: "logica" | "fisica" };
 
 export function AdminObras() {
@@ -23,12 +21,10 @@ export function AdminObras() {
   const [modificarObra] = useModificarObraMutation();
   const [eliminarObra, { isLoading: eliminando }] = useEliminarObraMutation();
 
-  // Estado local de esta pantalla (no hace falta que sea global).
   const [editando, setEditando] = useState<Obra | null>(null);
   const [eliminacion, setEliminacion] = useState<Eliminacion | null>(null);
   const [aviso, setAviso] = useState<{ tipo: "ok" | "error"; texto: string } | null>(null);
 
-  // unwrap(): si el backend responde error, lanza una excepcion que atrapa el formulario.
   const guardar = async (datos: ObraPayload) => {
     if (editando) {
       await modificarObra({ id: editando._id, datos }).unwrap();
@@ -49,7 +45,7 @@ export function AdminObras() {
     } catch (error) {
       setAviso({ tipo: "error", texto: obtenerMensajeError(error) });
     }
-    setEliminacion(null); // cierra el modal
+    setEliminacion(null);
   };
 
   const reactivar = async (obra: Obra) => {

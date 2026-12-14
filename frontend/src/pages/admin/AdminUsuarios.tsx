@@ -1,4 +1,3 @@
-// Panel de usuarios y sesiones (solo admin): listar usuarios, cambiar roles y ver/revocar sesiones.
 // Todo lo resuelve el plugin "admin" de Better Auth: el backend ya trae estos endpoints
 // (/api/auth/admin/*) y verifica que quien los llama tenga rol admin.
 import { useEffect, useState } from "react";
@@ -26,7 +25,6 @@ interface Sesion {
 // asi se sigue viendo cuando fue la ultima vez que el usuario ingreso).
 const MAXIMO_SESIONES = 10;
 
-// Ordena las sesiones de la mas reciente a la mas vieja.
 function ordenarPorRecientes(sesiones: Sesion[]): Sesion[] {
   return [...sesiones].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 }
@@ -35,7 +33,6 @@ export function AdminUsuarios() {
   const { data: sesionActual } = useSession();
   const [usuarios, setUsuarios] = useState<Usuario[]>([]);
   const [cargando, setCargando] = useState(true);
-  // Sesiones de cada usuario, guardadas por id: { "idDelUsuario": [sesion1, sesion2] }
   const [sesiones, setSesiones] = useState<Record<string, Sesion[]>>({});
   const [aRevocar, setARevocar] = useState<{ usuario: Usuario; sesion: Sesion } | null>(null);
   const [aviso, setAviso] = useState<{ tipo: "ok" | "error"; texto: string } | null>(null);
@@ -47,7 +44,6 @@ export function AdminUsuarios() {
     setCargando(false);
   };
 
-  // useEffect con [] -> se ejecuta una sola vez, cuando se abre la pagina.
   useEffect(() => {
     cargarUsuarios();
   }, []);
@@ -90,7 +86,7 @@ export function AdminUsuarios() {
     const { error } = await authClient.admin.revokeUserSession({ sessionToken: aRevocar.sesion.token });
     if (error) setAviso({ tipo: "error", texto: "No se pudo revocar la sesion" });
     else setAviso({ tipo: "ok", texto: `Sesion de ${aRevocar.usuario.name} revocada` });
-    await verSesiones(aRevocar.usuario); // refresca la lista de sesiones
+    await verSesiones(aRevocar.usuario);
     setARevocar(null);
   };
 
@@ -145,8 +141,6 @@ export function AdminUsuarios() {
                 </div>
               </div>
 
-              {/* Historial de sesiones: se despliega con "Ver sesiones" y se oculta con "Ocultar sesiones".
-                  Muestra las 10 mas recientes, de la mas nueva a la mas vieja. */}
               {sesionesAbiertas && (
                 <div className="mt-3 border-t border-slate-100 pt-3">
                   {todas.length === 0 && <p className="text-sm text-slate-500">Sin sesiones registradas.</p>}

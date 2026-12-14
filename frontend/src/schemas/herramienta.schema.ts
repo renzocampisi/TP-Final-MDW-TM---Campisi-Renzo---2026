@@ -1,4 +1,3 @@
-// Validaciones del formulario de herramientas. Son las mismas reglas que valida el backend.
 import { z } from "zod";
 
 export const herramientaSchema = z.object({

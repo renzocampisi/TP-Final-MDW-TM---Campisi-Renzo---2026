@@ -1,4 +1,3 @@
-// Conexion a MongoDB con Mongoose. Se llama una sola vez, al arrancar el servidor.
 import mongoose from "mongoose";
 
 export async function connectDB(): Promise<void> {

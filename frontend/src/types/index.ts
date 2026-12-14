@@ -1,6 +1,3 @@
-// Tipos de los datos que devuelve el backend (misma forma que los modelos de Mongoose).
-// El JSON no trae tipos, asi que los declaramos a mano para que TypeScript nos ayude.
-
 export interface Obra {
   _id: string;
   nombre: string;

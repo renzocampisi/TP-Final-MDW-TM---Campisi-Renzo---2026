@@ -1,4 +1,3 @@
-// Pagina de registro. Todo usuario nuevo se crea con rol "user" (lo asigna el backend).
 // Better Auth inicia la sesion automaticamente despues de registrarse.
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";

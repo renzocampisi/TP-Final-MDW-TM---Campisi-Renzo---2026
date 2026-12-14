@@ -1,5 +1,3 @@
-// Reglas de validacion (Zod) para crear y modificar obras.
-// Se usan en las rutas con el middleware validateBody, antes de llegar al controller.
 import { z } from "zod";
 
 export const crearObraSchema = z.object({
@@ -13,7 +11,6 @@ export const crearObraSchema = z.object({
     .trim()
     .min(3, { error: "La direccion debe tener al menos 3 caracteres" })
     .max(150, { error: "La direccion no puede superar los 150 caracteres" }),
-  // z.coerce.date() convierte el texto "2026-03-15" en una fecha real.
   fechaInicio: z.coerce.date({ error: "La fecha de inicio no es valida" }),
   presupuesto: z
     .number({ error: "El presupuesto debe ser un numero" })

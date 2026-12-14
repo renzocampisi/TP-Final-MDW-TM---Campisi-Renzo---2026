@@ -1,13 +1,11 @@
-// Modelo Obra: una obra de construccion donde se usan herramientas.
-// Define como se guarda cada obra en la coleccion "obras" de MongoDB.
 import { Schema, model } from "mongoose";
 
 export interface IObra {
-  nombre: string; // texto
-  direccion: string; // texto
-  fechaInicio: Date; // fecha
-  presupuesto: number; // numero
-  finalizada: boolean; // booleano: la obra ya termino
+  nombre: string;
+  direccion: string;
+  fechaInicio: Date;
+  presupuesto: number;
+  finalizada: boolean;
   activa: boolean; // booleano: false = dada de baja (baja logica)
 }
 
@@ -20,7 +18,7 @@ const obraSchema = new Schema<IObra>(
     finalizada: { type: Boolean, default: false },
     activa: { type: Boolean, default: true },
   },
-  { timestamps: true } // agrega createdAt y updatedAt automaticamente
+  { timestamps: true }
 );
 
 export const Obra = model<IObra>("Obra", obraSchema);

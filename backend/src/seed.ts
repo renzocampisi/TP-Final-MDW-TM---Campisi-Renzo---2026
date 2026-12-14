@@ -1,6 +1,3 @@
-// Script de datos de ejemplo. Se ejecuta con: npm run seed
-// Carga obras, herramientas y dos usuarios de prueba (uno admin y uno user).
-//
 // Es seguro correrlo varias veces:
 //   - las obras y herramientas solo se cargan si la coleccion esta VACIA (no pisa datos reales)
 //   - los usuarios que ya existen no se vuelven a crear

@@ -1,5 +1,3 @@
-// Vista PUBLICA (no requiere sesion): muestra las obras y herramientas activas que vienen del backend.
-// Los datos salen de RTK Query: cuando el admin crea/modifica/borra algo, esta vista se actualiza sola.
 import { useGetHerramientasQuery, useGetObrasQuery } from "../store/api";
 import { formatearFecha, formatearPrecio } from "../lib/formato";
 

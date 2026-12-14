@@ -1,4 +1,3 @@
-// Formulario para crear o editar una herramienta (React Hook Form + validacion con Zod).
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { herramientaSchema, type HerramientaForm as HerramientaFormValues, type HerramientaPayload } from "../schemas";
@@ -25,7 +24,6 @@ interface Props {
 }
 
 export function HerramientaForm({ herramienta, onGuardar, onCancelar }: Props) {
-  // Obras activas para el <select> de "Ubicacion".
   const { data: obras = [] } = useGetObrasQuery();
 
   const {

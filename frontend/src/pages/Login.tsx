@@ -1,5 +1,3 @@
-// Pagina de inicio de sesion. Valida en el cliente (campos vacios, email mal escrito)
-// y muestra el error del servidor si las credenciales son incorrectas.
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, Navigate, useLocation, useNavigate } from "react-router";
@@ -20,20 +18,17 @@ export function Login() {
     setError,
     formState: { errors, isSubmitting },
   } = useForm<LoginForm>({
-    resolver: zodResolver(loginSchema), // conecta las reglas de Zod con el formulario
+    resolver: zodResolver(loginSchema),
     defaultValues: { email: "", password: "" },
   });
 
-  // Si ya tiene sesion, no tiene sentido mostrar el login.
   if (session && !isSubmitting) {
     return <Navigate to={destino} replace />;
   }
 
-  // Solo se ejecuta si pasaron las validaciones del cliente.
   const onSubmit = async (datos: LoginForm) => {
     const { error } = await signIn.email(datos);
     if (error) {
-      // "root.servidor": error general del formulario (no de un campo puntual)
       setError("root.servidor", { message: traducirErrorAuth(error) });
       return;
     }

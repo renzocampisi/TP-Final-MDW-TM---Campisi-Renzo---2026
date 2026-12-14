@@ -1,10 +1,7 @@
-// Controller de obras: recibe el request, habla con la base (modelo Obra) y arma la respuesta.
-// Cuando llega aca, los datos y el id ya fueron validados por los middlewares de la ruta.
 import { Request, Response } from "express";
 import { Obra } from "../models/Obra.js";
 import { Herramienta } from "../models/Herramienta.js";
 
-// GET /api/obras -> lista las obras activas.
 // Con ?todas=true tambien trae las dadas de baja (lo usa el panel de administracion).
 export async function listarObras(req: Request, res: Response): Promise<void> {
   try {
@@ -17,7 +14,6 @@ export async function listarObras(req: Request, res: Response): Promise<void> {
   }
 }
 
-// GET /api/obras/:id -> una obra por su id.
 export async function obtenerObra(req: Request, res: Response): Promise<void> {
   try {
     const obra = await Obra.findById(req.params.id);
@@ -32,7 +28,6 @@ export async function obtenerObra(req: Request, res: Response): Promise<void> {
   }
 }
 
-// POST /api/obras -> crea una obra. Responde 201 (creado).
 export async function crearObra(req: Request, res: Response): Promise<void> {
   try {
     const obra = await Obra.create(req.body);
@@ -43,10 +38,8 @@ export async function crearObra(req: Request, res: Response): Promise<void> {
   }
 }
 
-// PUT /api/obras/:id -> modifica una obra.
 export async function modificarObra(req: Request, res: Response): Promise<void> {
   try {
-    // new: true -> devuelve la obra ya modificada. runValidators -> respeta las reglas del modelo.
     const obra = await Obra.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
     if (!obra) {
       res.status(404).json({ error: "Obra no encontrada" });

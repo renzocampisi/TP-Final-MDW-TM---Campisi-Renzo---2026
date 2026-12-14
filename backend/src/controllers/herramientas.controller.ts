@@ -1,23 +1,20 @@
-// Controller de herramientas: recibe el request, habla con la base y arma la respuesta.
 import { Request, Response } from "express";
 import { Herramienta } from "../models/Herramienta.js";
 import { Obra } from "../models/Obra.js";
 import { esErrorDeDuplicado } from "../lib/errores.js";
 
-// Si se manda una obra, revisa que exista y este activa. Devuelve un mensaje de error o null si esta todo bien.
 async function validarObra(obraId: string | null | undefined): Promise<string | null> {
   if (!obraId) return null; // sin obra = en el deposito, es valido
   const obra = await Obra.findOne({ _id: obraId, activa: true });
   return obra ? null : "La obra seleccionada no existe o fue dada de baja";
 }
 
-// GET /api/herramientas -> lista las herramientas activas, con el nombre de su obra.
 // Con ?todas=true tambien trae las dadas de baja (lo usa el panel de administracion).
 export async function listarHerramientas(req: Request, res: Response): Promise<void> {
   try {
     const filtro = req.query.todas === "true" ? {} : { activa: true };
     const herramientas = await Herramienta.find(filtro)
-      .populate("obra", "nombre direccion") // reemplaza el id de la obra por { _id, nombre, direccion }
+      .populate("obra", "nombre direccion")
       .sort({ nombre: 1 });
     res.status(200).json(herramientas);
   } catch (error) {
@@ -26,7 +23,6 @@ export async function listarHerramientas(req: Request, res: Response): Promise<v
   }
 }
 
-// GET /api/herramientas/:id
 export async function obtenerHerramienta(req: Request, res: Response): Promise<void> {
   try {
     const herramienta = await Herramienta.findById(req.params.id).populate("obra", "nombre direccion");
@@ -41,7 +37,6 @@ export async function obtenerHerramienta(req: Request, res: Response): Promise<v
   }
 }
 
-// POST /api/herramientas -> crea una herramienta. Responde 201 (creado).
 export async function crearHerramienta(req: Request, res: Response): Promise<void> {
   try {
     const errorObra = await validarObra(req.body.obra);
@@ -62,7 +57,6 @@ export async function crearHerramienta(req: Request, res: Response): Promise<voi
   }
 }
 
-// PUT /api/herramientas/:id -> modifica una herramienta.
 export async function modificarHerramienta(req: Request, res: Response): Promise<void> {
   try {
     const errorObra = await validarObra(req.body.obra);
