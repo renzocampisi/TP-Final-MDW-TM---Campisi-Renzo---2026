@@ -62,6 +62,19 @@ export function AdminUsuarios() {
     setSesiones((anteriores) => ({ ...anteriores, [usuario.id]: data.sessions }));
   };
 
+  // El boton funciona como interruptor: si las sesiones ya estan desplegadas las oculta,
+  // y si no, las pide al backend (asi siempre se ven actualizadas al abrirlas).
+  const alternarSesiones = (usuario: Usuario) => {
+    if (sesiones[usuario.id]) {
+      setSesiones((anteriores) => {
+        const { [usuario.id]: _oculta, ...resto } = anteriores;
+        return resto;
+      });
+      return;
+    }
+    verSesiones(usuario);
+  };
+
   // Revocar = borrar la sesion de la base. Ese navegador queda deslogueado en su proximo request.
   const confirmarRevocar = async () => {
     if (!aRevocar) return;
@@ -85,6 +98,7 @@ export function AdminUsuarios() {
       <ul className="flex flex-col gap-3">
         {usuarios.map((usuario) => {
           const esUnoMismo = usuario.id === sesionActual?.user.id;
+          const sesionesAbiertas = Boolean(sesiones[usuario.id]);
           return (
             <li key={usuario.id} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -111,15 +125,16 @@ export function AdminUsuarios() {
                   </label>
                   <button
                     type="button"
-                    onClick={() => verSesiones(usuario)}
+                    onClick={() => alternarSesiones(usuario)}
+                    aria-expanded={sesionesAbiertas}
                     className="rounded border border-slate-300 px-3 py-1 text-sm text-slate-700 hover:bg-slate-100"
                   >
-                    Ver sesiones
+                    {sesionesAbiertas ? "Ocultar sesiones" : "Ver sesiones"}
                   </button>
                 </div>
               </div>
 
-              {/* Lista de sesiones: solo aparece despues de apretar "Ver sesiones" */}
+              {/* Lista de sesiones: se despliega con "Ver sesiones" y se oculta con "Ocultar sesiones" */}
               {sesiones[usuario.id] && (
                 <div className="mt-3 border-t border-slate-100 pt-3">
                   {sesiones[usuario.id].length === 0 && <p className="text-sm text-slate-500">Sin sesiones activas.</p>}
