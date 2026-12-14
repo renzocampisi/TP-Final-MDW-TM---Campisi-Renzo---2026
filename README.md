@@ -2,7 +2,7 @@
 
 Aplicación web full stack para que una empresa constructora gestione sus **herramientas** y las **obras** donde se utilizan.
 
-- Cualquier visitante puede ver, sin iniciar sesión, las obras en curso y el inventario de herramientas con su ubicación (en qué obra está cada una o si está en el depósito).
+- Cualquier visitante puede ver, sin iniciar sesión, las obras activas (en curso y finalizadas) y el inventario de herramientas con su ubicación (en qué obra está cada una o si está en el depósito).
 - Los usuarios registrados tienen el rol `user` por defecto.
 - Los administradores (`admin`) cuentan con un panel para dar de alta, modificar, dar de baja y eliminar obras y herramientas, y para administrar usuarios, roles y sesiones.
 
@@ -33,7 +33,8 @@ Aplicación web full stack para que una empresa constructora gestione sus **herr
 ## Funcionalidades
 
 **Vista pública (`/`)**
-- Listado de obras activas: nombre, dirección, fecha de inicio, presupuesto y estado.
+- Presentación breve de la aplicación, con accesos a ingreso y registro para quien no inició sesión.
+- Listado de obras activas: nombre, dirección, fecha de inicio, presupuesto y estado (en curso o finalizada).
 - Listado de herramientas activas: código, marca, precio, ubicación y si están en reparación.
 
 **Autenticación**
