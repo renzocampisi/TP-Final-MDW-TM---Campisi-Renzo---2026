@@ -1,5 +1,3 @@
-// Formulario para crear o editar una obra (React Hook Form + validacion con Zod).
-// Si recibe una obra, carga sus datos para editarla; si recibe null, sirve para crear una nueva.
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { obraSchema, type ObraPayload } from "../schemas";
@@ -32,7 +30,6 @@ export function ObraForm({ obra, onGuardar, onCancelar }: Props) {
     formState: { errors, isSubmitting },
   } = useForm<ObraPayload>({
     resolver: zodResolver(obraSchema),
-    // values: cuando cambia la obra a editar, el formulario se vuelve a llenar solo.
     values: obra
       ? {
           nombre: obra.nombre,
@@ -48,9 +45,8 @@ export function ObraForm({ obra, onGuardar, onCancelar }: Props) {
   const onSubmit = async (datos: ObraPayload) => {
     try {
       await onGuardar(datos);
-      reset(obraVacia); // limpia el formulario despues de guardar
+      reset(obraVacia);
     } catch (error) {
-      // Si el backend rechaza los datos (400), mostramos su mensaje.
       setError("root.servidor", { message: obtenerMensajeError(error) });
     }
   };
@@ -67,7 +63,6 @@ export function ObraForm({ obra, onGuardar, onCancelar }: Props) {
         <CampoTexto etiqueta="Nombre" {...register("nombre")} error={errors.nombre?.message} />
         <CampoTexto etiqueta="Direccion" {...register("direccion")} error={errors.direccion?.message} />
         <CampoTexto etiqueta="Fecha de inicio" type="date" {...register("fechaInicio")} error={errors.fechaInicio?.message} />
-        {/* valueAsNumber: React Hook Form entrega un numero en vez de texto */}
         <CampoTexto
           etiqueta="Presupuesto ($)"
           type="number"

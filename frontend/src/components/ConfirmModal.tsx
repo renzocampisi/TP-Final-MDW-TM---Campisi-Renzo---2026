@@ -1,11 +1,9 @@
-// Ventana modal de confirmacion. Se muestra antes de cualquier eliminacion.
-// Si "abierto" es false no se dibuja nada.
 interface Props {
   abierto: boolean;
   titulo: string;
   mensaje: string;
   textoConfirmar: string;
-  procesando?: boolean; // true mientras se espera la respuesta del backend
+  procesando?: boolean;
   onConfirmar: () => void;
   onCancelar: () => void;
 }
@@ -14,7 +12,6 @@ export function ConfirmModal({ abierto, titulo, mensaje, textoConfirmar, procesa
   if (!abierto) return null;
 
   return (
-    // Fondo oscuro que tapa toda la pantalla
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
       <div role="dialog" aria-modal="true" className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
         <h3 className="text-lg font-semibold text-slate-900">{titulo}</h3>

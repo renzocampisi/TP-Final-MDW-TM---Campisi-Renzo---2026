@@ -1,4 +1,3 @@
-// Rutas de herramientas. Lectura: publica. Escritura: solo admin.
 import { Router } from "express";
 import {
   listarHerramientas,

@@ -1,9 +1,8 @@
-// Input con etiqueta y mensaje de error. Se reutiliza en todos los formularios.
 import type { InputHTMLAttributes } from "react";
 
 interface Props extends InputHTMLAttributes<HTMLInputElement> {
   etiqueta: string;
-  error?: string; // mensaje de error de React Hook Form (si hay)
+  error?: string;
 }
 
 export function CampoTexto({ etiqueta, error, ...propsDelInput }: Props) {

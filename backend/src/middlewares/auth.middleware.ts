@@ -1,4 +1,3 @@
-// Middlewares de seguridad. Se ejecutan ANTES del controller y deciden si el request puede seguir.
 import { Request, Response, NextFunction } from "express";
 import { fromNodeHeaders } from "better-auth/node";
 import { auth } from "../lib/auth.js";
@@ -14,7 +13,7 @@ export async function requireAuth(req: Request, res: Response, next: NextFunctio
       return;
     }
 
-    req.user = session.user; // lo guardamos para que lo usen los siguientes middlewares
+    req.user = session.user;
     next();
   } catch (error) {
     console.error("[auth] error al leer la sesion:", error);

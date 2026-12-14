@@ -1,6 +1,3 @@
-// Todas las rutas de la app en un solo lugar.
-//   Publicas: "/", "/login", "/register"
-//   Privadas (solo admin): "/admin/obras", "/admin/herramientas", "/admin/usuarios"
 import { createBrowserRouter, Navigate } from "react-router";
 import { Layout } from "../layouts/Layout";
 import { ProtectedRoute } from "./ProtectedRoute";
@@ -30,7 +27,7 @@ export const router = createBrowserRouter([
             path: "admin",
             element: <AdminLayout />,
             children: [
-              { index: true, element: <Navigate to="obras" replace /> }, // /admin -> /admin/obras
+              { index: true, element: <Navigate to="obras" replace /> },
               { path: "obras", element: <AdminObras /> },
               { path: "herramientas", element: <AdminHerramientas /> },
               { path: "usuarios", element: <AdminUsuarios /> },

@@ -1,20 +1,15 @@
-// RTK Query: maneja el estado global de los datos del servidor (obras y herramientas).
-// Cada endpoint genera un hook (useGetObrasQuery, useCrearObraMutation, etc.) con cache incluida.
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import type { Herramienta, Obra } from "../types";
 import type { ObraPayload, HerramientaPayload } from "../schemas";
 
 export const api = createApi({
   reducerPath: "api",
-  // Todas las URLs empiezan con /api. El navegador manda la cookie de sesion solo.
   baseQuery: fetchBaseQuery({ baseUrl: "/api" }),
   // Tags: las queries "proveen" un tag y las mutations lo "invalidan".
   // Cuando se crea/modifica/borra algo, RTK Query vuelve a pedir los listados solo.
   // Asi los cambios del panel admin se ven al instante en la vista publica.
   tagTypes: ["Obras", "Herramientas"],
   endpoints: (build) => ({
-    // ---------- OBRAS ----------
-    // todas = true incluye las dadas de baja (para el panel admin)
     getObras: build.query<Obra[], { todas?: boolean } | void>({
       query: (args) => (args?.todas ? "/obras?todas=true" : "/obras"),
       providesTags: ["Obras"],
@@ -32,7 +27,6 @@ export const api = createApi({
       invalidatesTags: ["Obras", "Herramientas"],
     }),
 
-    // ---------- HERRAMIENTAS ----------
     getHerramientas: build.query<Herramienta[], { todas?: boolean } | void>({
       query: (args) => (args?.todas ? "/herramientas?todas=true" : "/herramientas"),
       providesTags: ["Herramientas"],
@@ -66,7 +60,6 @@ export const {
   useEliminarHerramientaMutation,
 } = api;
 
-// Saca un mensaje legible de un error de RTK Query. El backend responde { error: "..." }.
 export function obtenerMensajeError(error: unknown): string {
   if (typeof error === "object" && error !== null && "data" in error) {
     const data = error.data as { error?: string; detalles?: Record<string, string[]> } | undefined;

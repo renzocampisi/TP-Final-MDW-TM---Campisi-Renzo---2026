@@ -1,4 +1,3 @@
-// CRUD de herramientas en el panel admin: listado, alta, modificacion, baja logica y baja fisica.
 import { useState } from "react";
 import {
   obtenerMensajeError,

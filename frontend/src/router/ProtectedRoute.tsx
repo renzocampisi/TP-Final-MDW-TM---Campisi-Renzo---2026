@@ -1,20 +1,15 @@
-// Protege rutas privadas. Se usa como "envoltorio" en el router:
-//  - sin sesion -> redirige a /login
-//  - con sesion pero sin el rol pedido -> muestra "Acceso denegado"
-//  - todo bien -> muestra la pagina (<Outlet />)
 import { Navigate, Outlet, useLocation, Link } from "react-router";
 import { useSession } from "../lib/auth-client";
 import type { Rol } from "../types";
 
 interface Props {
-  rol?: Rol; // si se indica, ademas de la sesion se exige este rol
+  rol?: Rol;
 }
 
 export function ProtectedRoute({ rol }: Props) {
   const { data: session, isPending } = useSession();
   const location = useLocation();
 
-  // Mientras se consulta la sesion al backend, mostramos un mensaje de carga.
   if (isPending) {
     return <p className="text-slate-500">Verificando sesion...</p>;
   }

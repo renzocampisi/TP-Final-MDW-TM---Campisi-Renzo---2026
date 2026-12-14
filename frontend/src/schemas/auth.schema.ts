@@ -1,4 +1,3 @@
-// Validaciones del lado del cliente para login y registro (React Hook Form + Zod).
 import { z } from "zod";
 
 export const loginSchema = z.object({
@@ -13,7 +12,6 @@ export const registerSchema = z
     password: z.string().min(8, { error: "La contraseña debe tener al menos 8 caracteres" }),
     repetirPassword: z.string().min(1, { error: "Repeti la contraseña" }),
   })
-  // refine: validacion que compara dos campos. Si falla, el error se muestra en "repetirPassword".
   .refine((datos) => datos.password === datos.repetirPassword, {
     error: "Las contraseñas no coinciden",
     path: ["repetirPassword"],
