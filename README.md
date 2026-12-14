@@ -33,7 +33,6 @@ Aplicación web full stack para que una empresa constructora gestione sus **herr
 ## Funcionalidades
 
 **Vista pública (`/`)**
-- Presentación breve de la aplicación, con accesos a ingreso y registro para quien no inició sesión.
 - Listado de obras activas: nombre, dirección, fecha de inicio, presupuesto y estado (en curso o finalizada).
 - Listado de herramientas activas: código, marca, precio, ubicación y si están en reparación.
 

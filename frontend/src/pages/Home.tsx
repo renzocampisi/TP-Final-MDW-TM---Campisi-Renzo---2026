@@ -1,36 +1,14 @@
 // Vista PUBLICA (no requiere sesion): muestra las obras y herramientas activas que vienen del backend.
 // Los datos salen de RTK Query: cuando el admin crea/modifica/borra algo, esta vista se actualiza sola.
-import { Link } from "react-router";
 import { useGetHerramientasQuery, useGetObrasQuery } from "../store/api";
-import { useSession } from "../lib/auth-client";
 import { formatearFecha, formatearPrecio } from "../lib/formato";
 
 export function Home() {
   const obras = useGetObrasQuery();
   const herramientas = useGetHerramientasQuery();
-  const { data: session } = useSession();
 
   return (
     <div className="flex flex-col gap-10">
-      {/* Presentacion: explica que es la app antes de mostrar los listados */}
-      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h1 className="text-3xl font-bold text-slate-900">ObraTools</h1>
-        <p className="mt-2 max-w-2xl text-slate-600">
-          Inventario de herramientas de la empresa y obras donde se utilizan. Consulta en que obra esta cada
-          herramienta o si esta en el deposito.
-        </p>
-        {!session && (
-          <div className="mt-4 flex flex-wrap gap-2">
-            <Link to="/login" className="rounded bg-marca-600 px-4 py-2 text-sm text-white hover:bg-marca-700">
-              Ingresar
-            </Link>
-            <Link to="/register" className="rounded border border-slate-300 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">
-              Registrarse
-            </Link>
-          </div>
-        )}
-      </section>
-
       <section>
         <h2 className="mb-4 text-2xl font-semibold text-slate-900">Obras</h2>
         {obras.isLoading && <p className="text-slate-500">Cargando obras...</p>}
