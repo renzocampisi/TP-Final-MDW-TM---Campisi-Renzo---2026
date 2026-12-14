@@ -44,7 +44,7 @@ Aplicación web full stack para que una empresa constructora gestione sus **herr
 
 **Panel de administración (`/admin`, solo `admin`)**
 - **Obras y herramientas:** listado, alta, modificación, baja lógica, reactivación y baja física. Toda eliminación pide confirmación en una ventana modal.
-- **Usuarios y sesiones:** listado de usuarios, cambio de rol y consulta y revocación de sesiones activas.
+- **Usuarios y sesiones:** listado de usuarios, cambio de rol, historial de las últimas 10 sesiones de cada usuario y revocación de las sesiones activas.
 
 **Control de acceso**
 - Entrar por URL a una ruta privada sin sesión redirige a `/login`.

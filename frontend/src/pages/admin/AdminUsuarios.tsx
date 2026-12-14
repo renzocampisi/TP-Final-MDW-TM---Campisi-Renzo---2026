@@ -22,6 +22,15 @@ interface Sesion {
   ipAddress?: string | null;
 }
 
+// El historial muestra como mucho las 10 sesiones mas recientes (vencidas incluidas,
+// asi se sigue viendo cuando fue la ultima vez que el usuario ingreso).
+const MAXIMO_SESIONES = 10;
+
+// Ordena las sesiones de la mas reciente a la mas vieja.
+function ordenarPorRecientes(sesiones: Sesion[]): Sesion[] {
+  return [...sesiones].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+}
+
 export function AdminUsuarios() {
   const { data: sesionActual } = useSession();
   const [usuarios, setUsuarios] = useState<Usuario[]>([]);
@@ -99,6 +108,8 @@ export function AdminUsuarios() {
         {usuarios.map((usuario) => {
           const esUnoMismo = usuario.id === sesionActual?.user.id;
           const sesionesAbiertas = Boolean(sesiones[usuario.id]);
+          const todas = sesionesAbiertas ? ordenarPorRecientes(sesiones[usuario.id]) : [];
+          const visibles = todas.slice(0, MAXIMO_SESIONES);
           return (
             <li key={usuario.id} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -134,30 +145,44 @@ export function AdminUsuarios() {
                 </div>
               </div>
 
-              {/* Lista de sesiones: se despliega con "Ver sesiones" y se oculta con "Ocultar sesiones" */}
-              {sesiones[usuario.id] && (
+              {/* Historial de sesiones: se despliega con "Ver sesiones" y se oculta con "Ocultar sesiones".
+                  Muestra las 10 mas recientes, de la mas nueva a la mas vieja. */}
+              {sesionesAbiertas && (
                 <div className="mt-3 border-t border-slate-100 pt-3">
-                  {sesiones[usuario.id].length === 0 && <p className="text-sm text-slate-500">Sin sesiones activas.</p>}
+                  {todas.length === 0 && <p className="text-sm text-slate-500">Sin sesiones registradas.</p>}
+                  {todas.length > MAXIMO_SESIONES && (
+                    <p className="mb-2 text-xs text-slate-500">
+                      Mostrando las {MAXIMO_SESIONES} mas recientes de {todas.length} sesiones registradas.
+                    </p>
+                  )}
                   <ul className="flex flex-col gap-2">
-                    {sesiones[usuario.id].map((sesion) => (
-                      <li key={sesion.token} className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
-                        <span>
-                          Inicio: {new Date(sesion.createdAt).toLocaleString("es-AR")} · Vence:{" "}
-                          {new Date(sesion.expiresAt).toLocaleDateString("es-AR")}
-                          <span className="block text-xs text-slate-400">{sesion.userAgent || "Navegador desconocido"}</span>
-                          {sesion.token === sesionActual?.session.token && (
-                            <span className="text-xs font-medium text-marca-700">Esta es tu sesion actual</span>
+                    {visibles.map((sesion) => {
+                      const vencida = new Date(sesion.expiresAt).getTime() <= Date.now();
+                      return (
+                        <li key={sesion.token} className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
+                          <span>
+                            Inicio: {new Date(sesion.createdAt).toLocaleString("es-AR")} · {vencida ? "Vencio" : "Vence"}:{" "}
+                            {new Date(sesion.expiresAt).toLocaleDateString("es-AR")}
+                            <span className="block text-xs text-slate-400">{sesion.userAgent || "Navegador desconocido"}</span>
+                            {sesion.token === sesionActual?.session.token && (
+                              <span className="text-xs font-medium text-marca-700">Esta es tu sesion actual</span>
+                            )}
+                          </span>
+                          {/* Una sesion vencida ya no da acceso: no hace falta revocarla */}
+                          {vencida ? (
+                            <span className="rounded bg-slate-100 px-2 py-1 text-xs text-slate-500">Vencida</span>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => setARevocar({ usuario, sesion })}
+                              className="rounded border border-red-300 px-2 py-1 text-red-700 hover:bg-red-50"
+                            >
+                              Revocar
+                            </button>
                           )}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => setARevocar({ usuario, sesion })}
-                          className="rounded border border-red-300 px-2 py-1 text-red-700 hover:bg-red-50"
-                        >
-                          Revocar
-                        </button>
-                      </li>
-                    ))}
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               )}
