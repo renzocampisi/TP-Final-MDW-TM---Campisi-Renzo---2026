@@ -1,5 +1,5 @@
 import "dotenv/config";
-import express, { Request, Response } from "express";
+import express, { NextFunction, Request, Response } from "express";
 import { toNodeHandler } from "better-auth/node";
 import { connectDB } from "./config/db.js";
 import { auth } from "./lib/auth.js";
@@ -20,6 +20,21 @@ app.use("/api/herramientas", herramientasRouter);
 
 app.get("/health", (_req: Request, res: Response) => {
   res.json({ status: "ok" });
+});
+
+// Cualquier ruta que no exista responde 404 en JSON (por defecto Express devuelve HTML).
+app.use((_req: Request, res: Response) => {
+  res.status(404).json({ error: "Ruta no encontrada" });
+});
+
+// Errores no atrapados. El caso tipico es un body con JSON mal escrito: express.json() lo marca con status 400.
+app.use((error: Error & { status?: number }, _req: Request, res: Response, _next: NextFunction) => {
+  if (error.status === 400) {
+    res.status(400).json({ error: "El JSON enviado no es valido" });
+    return;
+  }
+  console.error("[server] error no controlado:", error);
+  res.status(500).json({ error: "Error interno del servidor" });
 });
 
 async function startServer(): Promise<void> {

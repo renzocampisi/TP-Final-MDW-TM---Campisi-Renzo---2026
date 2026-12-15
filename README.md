@@ -182,7 +182,7 @@ El **frontend** no necesita variables de entorno: llama siempre a `/api` en su m
 
 ## API REST
 
-Todas las respuestas son JSON. Los errores tienen la forma `{ "error": "mensaje" }`. Los de validación agregan `"detalles"` con los errores de cada campo.
+Todas las respuestas son JSON. Los errores tienen la forma `{ "error": "mensaje" }`. Los de validación agregan `"detalles"` con los errores de cada campo. Una ruta inexistente responde `404` y un body con JSON mal escrito responde `400`, también en JSON. Para modificar hay que enviar al menos un campo; un body vacío responde `400`.
 
 ### Obras — `/api/obras`
 
