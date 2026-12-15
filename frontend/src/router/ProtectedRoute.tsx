@@ -22,7 +22,7 @@ export function ProtectedRoute({ rol }: Props) {
   if (rol && session.user.role !== rol) {
     return (
       <section className="rounded-xl border border-red-200 bg-red-50 p-6 text-red-800">
-        <h2 className="text-lg font-semibold">Acceso denegado</h2>
+        <h1 className="text-lg font-semibold">Acceso denegado</h1>
         <p className="mt-1 text-sm">No tenes permisos para ver esta pagina.</p>
         <Link to="/" className="mt-3 inline-block text-sm font-medium underline">
           Volver al inicio

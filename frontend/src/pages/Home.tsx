@@ -7,6 +7,7 @@ export function Home() {
 
   return (
     <div className="flex flex-col gap-10">
+      <h1 className="sr-only">ObraTools: obras y herramientas</h1>
       <section>
         <h2 className="mb-4 text-2xl font-semibold text-slate-900">Obras</h2>
         {obras.isLoading && <p className="text-slate-500">Cargando obras...</p>}

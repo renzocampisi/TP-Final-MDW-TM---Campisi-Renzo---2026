@@ -37,7 +37,7 @@ export function Login() {
 
   return (
     <section className="mx-auto max-w-sm rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-      <h2 className="mb-4 text-xl font-semibold text-slate-900">Iniciar sesion</h2>
+      <h1 className="mb-4 text-xl font-semibold text-slate-900">Iniciar sesion</h1>
 
       {/* noValidate: desactiva la validacion del navegador para usar la nuestra (Zod) */}
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-3">

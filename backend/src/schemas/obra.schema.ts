@@ -19,5 +19,7 @@ export const crearObraSchema = z.object({
   activa: z.boolean().optional(),
 });
 
-// Para modificar, todos los campos son opcionales (se puede cambiar solo uno).
-export const modificarObraSchema = crearObraSchema.partial();
+// Para modificar, todos los campos son opcionales (se puede cambiar solo uno), pero tiene que venir al menos uno.
+export const modificarObraSchema = crearObraSchema
+  .partial()
+  .refine((datos) => Object.keys(datos).length > 0, { error: "Envia al menos un campo para modificar" });

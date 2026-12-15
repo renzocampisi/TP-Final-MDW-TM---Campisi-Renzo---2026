@@ -63,7 +63,8 @@ export const {
 export function obtenerMensajeError(error: unknown): string {
   if (typeof error === "object" && error !== null && "data" in error) {
     const data = error.data as { error?: string; detalles?: Record<string, string[]> } | undefined;
-    if (data?.detalles) return Object.values(data.detalles).flat().join(". ");
+    const mensajesPorCampo = Object.values(data?.detalles ?? {}).flat();
+    if (mensajesPorCampo.length > 0) return mensajesPorCampo.join(". ");
     if (data?.error) return data.error;
   }
   return "No se pudo conectar con el servidor";

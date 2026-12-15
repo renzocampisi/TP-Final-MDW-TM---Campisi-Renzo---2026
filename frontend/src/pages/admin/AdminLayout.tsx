@@ -6,7 +6,7 @@ export function AdminLayout() {
 
   return (
     <section>
-      <h2 className="mb-4 text-2xl font-semibold text-slate-900">Panel de administracion</h2>
+      <h1 className="mb-4 text-2xl font-semibold text-slate-900">Panel de administracion</h1>
       <nav className="flex gap-1 border-b border-slate-200">
         <NavLink to="obras" className={estiloPestaña}>
           Obras

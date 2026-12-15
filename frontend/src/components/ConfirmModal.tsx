@@ -14,7 +14,7 @@ export function ConfirmModal({ abierto, titulo, mensaje, textoConfirmar, procesa
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
       <div role="dialog" aria-modal="true" className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
-        <h3 className="text-lg font-semibold text-slate-900">{titulo}</h3>
+        <h2 className="text-lg font-semibold text-slate-900">{titulo}</h2>
         <p className="mt-2 text-sm text-slate-600">{mensaje}</p>
 
         <div className="mt-6 flex justify-end gap-2">

@@ -7,9 +7,11 @@ export function validateBody(schema: ZodType) {
     const result = schema.safeParse(req.body);
 
     if (!result.success) {
+      // formErrors: errores generales que no son de un campo (ej: "Envia al menos un campo para modificar").
+      const { formErrors, fieldErrors } = z.flattenError(result.error);
       res.status(400).json({
-        error: "Los datos enviados no son validos",
-        detalles: z.flattenError(result.error).fieldErrors,
+        error: formErrors[0] ?? "Los datos enviados no son validos",
+        detalles: fieldErrors,
       });
       return;
     }

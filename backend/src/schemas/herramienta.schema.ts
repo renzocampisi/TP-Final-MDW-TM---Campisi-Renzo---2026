@@ -31,4 +31,6 @@ export const crearHerramientaSchema = z.object({
   activa: z.boolean().optional(),
 });
 
-export const modificarHerramientaSchema = crearHerramientaSchema.partial();
+export const modificarHerramientaSchema = crearHerramientaSchema
+  .partial()
+  .refine((datos) => Object.keys(datos).length > 0, { error: "Envia al menos un campo para modificar" });

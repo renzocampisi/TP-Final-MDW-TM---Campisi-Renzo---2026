@@ -64,9 +64,9 @@ export function HerramientaForm({ herramienta, onGuardar, onCancelar }: Props) {
       noValidate
       className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
     >
-      <h3 className="text-lg font-semibold text-slate-900">
+      <h2 className="text-lg font-semibold text-slate-900">
         {herramienta ? `Editando: ${herramienta.nombre}` : "Nueva herramienta"}
-      </h3>
+      </h2>
 
       <div className="grid gap-3 sm:grid-cols-2">
         <CampoTexto etiqueta="Nombre" {...register("nombre")} error={errors.nombre?.message} />
